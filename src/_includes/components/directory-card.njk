@@ -1,0 +1,56 @@
+<article class="directory-card"
+  data-name="{{ entry.name | lower }}"
+  data-section="{{ entry.section }}"
+  data-category="{{ entry.category | lower }}"
+  data-location="{{ entry.location | lower }}"
+  data-services="{{ entry.services | lower }}">
+
+  {% if entry.photo %}
+    <img class="directory-card__photo" src="{{ entry.photo }}" alt="{{ entry.name }}" loading="lazy">
+  {% else %}
+    <div class="directory-card__photo--placeholder" aria-hidden="true">&#10023;</div>
+  {% endif %}
+
+  <div class="directory-card__body">
+    <h3 class="directory-card__name">{{ entry.name }}</h3>
+
+    {% if entry.pronouns %}
+      <p class="directory-card__pronouns">{{ entry.pronouns }}</p>
+    {% endif %}
+
+    {% if entry.section %}
+      <span class="directory-card__section">{{ entry.section | replace("-", " ") }}</span>
+    {% endif %}
+
+    {% if entry.credentials %}
+      <p class="directory-card__credentials">{{ entry.credentials }}</p>
+    {% endif %}
+
+    {% if entry.location %}
+      <p class="directory-card__location">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        {{ entry.location }}
+      </p>
+    {% endif %}
+
+    {% if entry.category %}
+      <p class="directory-card__services"><strong>{{ entry.category }}</strong></p>
+    {% endif %}
+
+    {% if entry.services %}
+      <p class="directory-card__services">{{ entry.services }}</p>
+    {% endif %}
+
+    <div class="directory-card__links">
+      {% if entry.website %}
+        <a href="{{ entry.website }}" class="directory-card__link" target="_blank" rel="noopener">Website</a>
+      {% endif %}
+      {% if entry.email %}
+        <a href="mailto:{{ entry.email }}" class="directory-card__link">Email</a>
+      {% endif %}
+      {% if entry.instagram %}
+        <a href="{{ entry.instagram }}" class="directory-card__link" target="_blank" rel="noopener">Instagram</a>
+      {% endif %}
+    </div>
+  </div>
+</article>

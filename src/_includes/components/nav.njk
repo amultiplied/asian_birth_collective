@@ -1,0 +1,53 @@
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="container site-nav__inner">
+    <a href="/" class="site-nav__brand" aria-label="{{ site.title }} home">
+      <img src="/assets/images/logo.avif" alt="" class="site-nav__logo-img" aria-hidden="true">
+      <span class="site-nav__logo">Asian Birth<br>Collective</span>
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+    <ul class="site-nav__links" id="nav-links" role="list">
+      <li><a href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>Home</a></li>
+
+      <li class="nav-item--dropdown">
+        <a href="/about/">About</a>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/community-agreements/">Community Agreements</a></li>
+        </ul>
+      </li>
+
+      <li><a href="/events/" {% if page.url == "/events/" %}aria-current="page"{% endif %}>Events</a></li>
+
+      <li class="nav-item--dropdown">
+        <a href="/directory/">Directory</a>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="/directory/#asian-midwives">Asian Midwives</a></li>
+          <li><a href="/directory/#doulas">Birth &amp; Postpartum Doulas</a></li>
+          <li><a href="/directory/#health-wellness">Health &amp; Wellness Providers</a></li>
+          <li><a href="/directory/#bipoc-midwives">BIPOC Midwives</a></li>
+          <li><a href="/directory/#community-orgs">Community Orgs</a></li>
+        </ul>
+      </li>
+
+      <li class="nav-item--dropdown">
+        <a href="/join-us/">Join us</a>
+        <ul class="nav-dropdown" role="list">
+          <li><a href="/join-us/">Get Involved</a></li>
+          <li><a href="{{ site.kofi }}" target="_blank" rel="noopener">Donate</a></li>
+        </ul>
+      </li>
+
+      <li><a href="/posts/?tag=birth-story">Birth Stories</a></li>
+
+      <li><a href="/posts/" {% if page.url == "/posts/" %}aria-current="page"{% endif %}>Blog</a></li>
+    </ul>
+  </div>
+</nav>

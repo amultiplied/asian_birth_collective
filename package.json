@@ -1,0 +1,16 @@
+{
+  "name": "asian-birth-collective",
+  "version": "1.0.0",
+  "description": "Asian Birth Collective website",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "dev": "eleventy --serve --incremental"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "google-auth-library": "^9.0.0",
+    "google-spreadsheet": "^4.1.4",
+    "luxon": "^3.7.2"
+  }
+}

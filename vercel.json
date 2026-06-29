@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    { "source": "/communityagreements", "destination": "/community-agreements/", "permanent": true },
+    { "source": "/asian-midwives",       "destination": "/directory/#asian-midwives", "permanent": true },
+    { "source": "/asiandoulas",           "destination": "/directory/#doulas", "permanent": true },
+    { "source": "/healthandwellnessproviders", "destination": "/directory/#health-wellness", "permanent": true },
+    { "source": "/bipocmidwives",         "destination": "/directory/#bipoc-midwives", "permanent": true },
+    { "source": "/community-organizations", "destination": "/directory/#community-orgs", "permanent": true },
+    { "source": "/birth-stories",         "destination": "/posts/?tag=birth-story", "permanent": true },
+    { "source": "/blog-1",                "destination": "/posts/", "permanent": true },
+    { "source": "/joinus",                "destination": "/join-us/", "permanent": true },
+    { "source": "/donate",                "destination": "/join-us/", "permanent": true }
+  ]
+}

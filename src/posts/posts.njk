@@ -1,0 +1,55 @@
+---
+layout: layouts/base.njk
+title: Stories & Blog
+pagination:
+  data: collections.posts
+  size: 12
+  alias: postsPage
+permalink: "/posts/{% if pagination.pageNumber > 0 %}page-{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+
+<div class="page-header">
+  <div class="container">
+    <p class="page-header__eyebrow">Community</p>
+    <h1 class="page-header__title">Stories &amp; Blog</h1>
+    <p class="page-header__body">
+      Birth stories, ancestral wisdom, postpartum reflections, and more — from Asian and Global Majority communities.
+    </p>
+  </div>
+</div>
+
+<section class="section container">
+
+  {# Tag filter pills #}
+  <ul class="tag-filters filter-pills" role="list" aria-label="Filter by topic">
+    <li><button class="filter-pill is-active" data-tag="all">All</button></li>
+    <li><button class="filter-pill" data-tag="birth-story">Birth Stories</button></li>
+    <li><button class="filter-pill" data-tag="asian-birth-traditions">Asian Birth Traditions</button></li>
+    <li><button class="filter-pill" data-tag="postpartum">Postpartum</button></li>
+    <li><button class="filter-pill" data-tag="pregnancy">Pregnancy</button></li>
+    <li><button class="filter-pill" data-tag="birth">Birth</button></li>
+    <li><button class="filter-pill" data-tag="recipes">Recipes</button></li>
+  </ul>
+
+  <div class="posts-grid" id="posts-grid" aria-live="polite">
+    {% for post in postsPage %}
+      {% include "components/post-card.njk" %}
+    {% endfor %}
+  </div>
+
+  <p id="posts-no-results" class="no-results" hidden>No posts found for this topic.</p>
+
+  {# Pagination #}
+  {% if pagination.pages.length > 1 %}
+  <nav aria-label="Pagination" style="display: flex; justify-content: center; gap: 1rem; margin-top: 3rem;">
+    {% if pagination.href.previous %}
+      <a href="{{ pagination.href.previous }}" class="btn btn--outline">&larr; Previous</a>
+    {% endif %}
+    {% if pagination.href.next %}
+      <a href="{{ pagination.href.next }}" class="btn btn--outline">Next &rarr;</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+
+</section>
+

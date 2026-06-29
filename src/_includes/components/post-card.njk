@@ -1,0 +1,30 @@
+<article class="post-card" data-tags="{{ post.data.tags | join(',') | lower }}">
+  {% if post.data.image %}
+    <img class="post-card__image" src="{{ post.data.image }}" alt="{{ post.data.title }}" loading="lazy">
+  {% endif %}
+
+  <div class="post-card__body">
+    {% if post.data.tags %}
+    <div class="post-card__tags">
+      {% for tag in post.data.tags %}
+        {% if tag != "posts" %}
+          <span class="post-card__tag">{{ tag | replace("-", " ") }}</span>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <h2 class="post-card__title">
+      <a href="{{ post.url }}">{{ post.data.title }}</a>
+    </h2>
+
+    {% if post.data.excerpt %}
+      <p class="post-card__excerpt">{{ post.data.excerpt }}</p>
+    {% endif %}
+
+    <p class="post-card__meta">
+      {% if post.data.author %}{{ post.data.author }} &mdash; {% endif %}
+      <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+    </p>
+  </div>
+</article>

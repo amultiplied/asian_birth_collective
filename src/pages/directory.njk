@@ -1,0 +1,86 @@
+---
+layout: layouts/base.njk
+title: Directory
+permalink: /directory/
+---
+<div class="page-header">
+  <div class="container">
+    <p class="page-header__eyebrow">Find a Provider</p>
+    <h1 class="page-header__title">Directory</h1>
+    <p class="page-header__body">
+      A community-maintained directory of Asian and BIPOC birthworkers and wellness providers. We are not a doula agency — we cannot guarantee alignment of values across all providers. We encourage you to reach out to several people to find the right fit.
+    </p>
+  </div>
+</div>
+
+<section class="section container">
+
+  {# Search + filter controls #}
+  <div class="directory-controls">
+    <input
+      type="search"
+      id="directory-search"
+      class="directory-search"
+      placeholder="Search by name, location, or specialty…"
+      aria-label="Search directory">
+
+    <ul class="filter-pills" role="list" aria-label="Filter by section">
+      <li>
+        <button class="filter-pill is-active" data-filter="all">All</button>
+      </li>
+      <li>
+        <button class="filter-pill" data-filter="asian-midwives">Asian Midwives</button>
+      </li>
+      <li>
+        <button class="filter-pill" data-filter="doulas">Doulas</button>
+      </li>
+      <li>
+        <button class="filter-pill" data-filter="health-wellness">Health &amp; Wellness</button>
+      </li>
+      <li>
+        <button class="filter-pill" data-filter="bipoc-midwives">BIPOC Midwives</button>
+      </li>
+      <li>
+        <button class="filter-pill" data-filter="community-orgs">Community Orgs</button>
+      </li>
+    </ul>
+  </div>
+
+  {# Directory grid #}
+  <div class="directory-grid" id="directory-grid" aria-live="polite" aria-label="Directory listings">
+    {% if directory.length %}
+      {% for entry in directory %}
+        {% include "components/directory-card.njk" %}
+      {% endfor %}
+    {% else %}
+      <p class="no-results">
+        No entries in the directory yet. <a href="#submit">Be the first to submit!</a>
+      </p>
+    {% endif %}
+  </div>
+
+  <p id="no-results-msg" class="no-results" hidden>
+    No providers found matching your search. Try different terms or <a href="#submit">submit a new listing</a>.
+  </p>
+
+  <p id="result-count" class="mt-2" style="color: var(--color-text-muted); font-size: 0.9rem;" aria-live="polite"></p>
+
+</section>
+
+{# Submit section #}
+<section class="section section--cream" id="submit">
+  <div class="container" style="max-width: 640px; text-align: center;">
+    <p class="page-header__eyebrow">Add Your Listing</p>
+    <h2>Are you a birthworker or wellness provider?</h2>
+    <p class="mt-1" style="color: var(--color-text-muted);">
+      If you identify as Asian or BIPOC and work in birth, postpartum, or wellness, we'd love to include you. Submissions are reviewed by our team before going live.
+    </p>
+    <a href="{{ site.directorySubmitFormUrl }}" target="_blank" rel="noopener" class="btn btn--primary mt-2">
+      Submit Your Info
+    </a>
+    <p class="mt-1" style="font-size: 0.85rem; color: var(--color-text-muted);">
+      By submitting, you agree to our <a href="/community-agreements/">Community Agreements</a>.
+    </p>
+  </div>
+</section>
+

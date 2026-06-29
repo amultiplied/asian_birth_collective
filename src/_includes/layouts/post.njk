@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+---
+<article>
+  <header class="page-header post-header container">
+    {% if tags %}
+    <div class="post-header__tags post-card__tags">
+      {% for tag in tags %}
+        {% if tag != "posts" %}
+          <span class="post-card__tag">{{ tag | replace("-", " ") }}</span>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+    <h1 class="post-header__title">{{ title }}</h1>
+    <p class="post-header__meta">
+      {% if author %}By {{ author }} &mdash; {% endif %}
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
+    </p>
+  </header>
+
+  {% if image %}
+  <img src="{{ image }}" alt="{{ title }}" class="post-hero-image">
+  {% endif %}
+
+  <div class="post-content container">
+    {{ content | safe }}
+  </div>
+</article>

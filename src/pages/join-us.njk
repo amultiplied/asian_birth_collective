@@ -1,0 +1,60 @@
+---
+layout: layouts/base.njk
+title: Join Us
+permalink: /join-us/
+---
+
+<div class="page-header">
+  <div class="container">
+    <p class="page-header__eyebrow">Community</p>
+    <h1 class="page-header__title">Join the Asian Birth Collective</h1>
+    <p class="page-header__body">
+      There are many ways to be part of our community. Find the one that calls to you.
+    </p>
+  </div>
+</div>
+
+<div class="container section">
+  <div class="cta-grid">
+
+    <div class="cta-card">
+      <div class="cta-card__icon">&#10023;</div>
+      <h2 class="cta-card__title">Join the Directory</h2>
+      <p class="cta-card__body">
+        Are you an Asian or BIPOC birthworker or wellness provider? Add yourself so families can find you.
+      </p>
+      <a href="/directory/#submit" class="btn btn--primary">Submit Your Info</a>
+    </div>
+
+    <div class="cta-card" id="birth-story">
+      <div class="cta-card__icon">&#9998;</div>
+      <h2 class="cta-card__title">Share Your Birth Story</h2>
+      <p class="cta-card__body">
+        Your story has healing power. Share it via our Google Form, or schedule a Zoom interview with Amulya at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
+      </p>
+      <a href="{{ site.birthStoryFormUrl }}" target="_blank" rel="noopener" class="btn btn--primary">Share a Story</a>
+    </div>
+
+    <div class="cta-card">
+      <div class="cta-card__icon">&#9825;</div>
+      <h2 class="cta-card__title">Follow &amp; Connect</h2>
+      <p class="cta-card__body">
+        Join our community on social media for birth stories, event announcements, and resources.
+      </p>
+      <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+        <a href="{{ site.instagram }}" target="_blank" rel="noopener" class="btn btn--outline">Instagram</a>
+        <a href="{{ site.facebook }}" target="_blank" rel="noopener" class="btn btn--outline">Facebook</a>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <div class="cta-card__icon">&#9835;</div>
+      <h2 class="cta-card__title">Donate</h2>
+      <p class="cta-card__body">
+        Help us sustain this volunteer-run community resource. All contributions support our directory, events, and storytelling work.
+      </p>
+      <a href="{{ site.kofi }}" target="_blank" rel="noopener" class="btn btn--primary">Support on Ko-fi</a>
+    </div>
+
+  </div>
+</div>
